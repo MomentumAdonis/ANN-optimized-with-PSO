@@ -32,12 +32,17 @@ class Particle:
         neighbours.sort(key=lambda tup: tup[1])  # Sort by distance
         return [n[0] for n in neighbours[:informantNb]]  # Return the nearest informantNb particles
 
-    # Set the informants based on the chosen type (random or nearest neighbors)
+    # Set the informants based on the chosen type (random, nearest or mixed neighbors)
     def setInformants(self, informantType, informantNb, particles):
         if informantType == 0:  # Random informants
             self._informants = random.sample(particles, informantNb)
         elif informantType == 1:  # Nearest neighbors
             self._informants = self.findNeighbours(particles, informantNb)
+        elif informantType == 2: # Mixed informants
+            half_informants = informantNb // 2
+            random_informants = random.sample(particles, half_informants)
+            nearest_informants = self.findNeighbours(particles, informantNb - half_informants)
+            self._informants = random_informants + nearest_informants
 
     # Update the velocity based on the particle's best, informants' best, and global best positions
     def update_velocity(self, lbest_position, gbest_position, alpha, beta, gamma, delta):
