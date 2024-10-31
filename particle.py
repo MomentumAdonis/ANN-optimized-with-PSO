@@ -56,9 +56,11 @@ class Particle:
         # Update velocity by summing all components
         self._velocity = inertia_component + cognitive_component + social_component + global_component
 
-    # Move particle and update position
-    def move(self, epsilon):
+    # Move particle, update the position and apply boundary handling
+    def move(self, epsilon, position_bounds=(-1, 1)):
         self._position += epsilon * self._velocity
+        # Clamp position within bounds
+        self._position = np.clip(self._position, position_bounds[0], position_bounds[1])
 
     # Calculate fitness and update personal best if current position is better
     def evaluate_fitness(self):
